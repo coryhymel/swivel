@@ -6,6 +6,11 @@ All notable changes to Swivel are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Signing in to a Google Workspace account that uses Beyond Identity no longer
+  ends on an `{"error":"invalid_grant"}` page. Swivel was reloading the Beyond
+  Identity sign-in page, which only works once.
+
 ## [0.1.1] - 2026-12-08
 
 ### Fixed

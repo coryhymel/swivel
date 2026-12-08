@@ -220,8 +220,14 @@ function attachShortcuts(webContents) {
 // Switch the UA only after a main-frame navigation has committed (did-navigate).
 // Changing it while a navigation or redirect is pending makes Electron restart
 // that navigation, which loops redirects and breaks form POSTs (e.g. SAML).
+// Even after commit, Chromium reloads a page whose UA changes while it is still
+// loading. Google's pages survive that, but an identity provider's sign-in page
+// is often a one-time URL: Beyond Identity answers the reload with
+// "invalid_grant". So the UA only changes on Google's own pages, and an IdP page
+// keeps the UA it arrived with.
 function signInIdentity(wc) {
   wc.on('did-navigate', (_e, url) => {
+    if (!url.startsWith('https://') || !isGoogleHost(hostOf(url))) return;
     const ua = url.startsWith('https://accounts.google.com') ? SIGN_IN_USER_AGENT : app.userAgentFallback;
     if (wc.getUserAgent() !== ua) wc.setUserAgent(ua);
   });
