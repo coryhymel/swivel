@@ -184,7 +184,10 @@ reason in the pull request.
   versionless Chrome UA, the approach Ferdium uses, because Google's sign-in
   rejects embedded browsers. The UA is changed only after a navigation commits
   (`did-navigate`); changing it mid-navigation makes Electron restart the
-  navigation.
+  navigation. It is changed only on Google's own pages: Chromium also reloads a
+  page whose UA changes while it is still loading, and an identity provider's
+  sign-in page (e.g. Beyond Identity) is often a one-time URL that fails when
+  loaded twice. Pages off Google keep the UA they arrived with.
 - **Cookie encryption.** Electron stores cookies in plain text unless the
   `EnableCookieEncryption` fuse is on. Swivel turns it on for both the dev
   binary (`scripts/enable-fuses.mjs`, run on `npm install`) and the packaged app
