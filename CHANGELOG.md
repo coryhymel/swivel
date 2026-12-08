@@ -6,6 +6,8 @@ All notable changes to Swivel are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
 ### Fixed
 - Signing in to a Google Workspace account that uses Beyond Identity no longer
   fails with "Failed to Connect to Authenticator": Swivel now lets the Beyond
@@ -27,5 +29,6 @@ First public release.
 - Windows installer (per-user, no admin rights) with automatic updates from
   GitHub Releases.
 
-[Unreleased]: https://github.com/coryhymel/swivel/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/coryhymel/swivel/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/coryhymel/swivel/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/coryhymel/swivel/releases/tag/v0.1.0
