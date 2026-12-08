@@ -33,6 +33,32 @@ const SIGN_IN_USER_AGENT = app.userAgentFallback.replace(/Chrome\/[\d.]+/, 'Chro
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) app.quit();
 
+// TEMP DIAGNOSTIC (do not commit): SWIVEL_DEBUG_NAV=1 logs every navigation's
+// origin + path only (no query/fragment: sign-in URLs carry tokens).
+if (process.env.SWIVEL_DEBUG_NAV) {
+  const safe = (u) => {
+    try {
+      const x = new URL(u);
+      return x.protocol.startsWith('http') ? `${x.origin}${x.pathname}` : `${x.protocol}…`;
+    } catch {
+      return '?';
+    }
+  };
+  app.on('web-contents-created', (_e, wc) => {
+    const id = wc.id;
+    wc.on('did-start-navigation', ({ url, isMainFrame, isSameDocument }) => {
+      if (isMainFrame && !isSameDocument) console.log(`[nav ${id}] start    ${safe(url)}`);
+    });
+    wc.on('did-redirect-navigation', ({ url, isMainFrame }) => {
+      if (isMainFrame) console.log(`[nav ${id}] redirect ${safe(url)}`);
+    });
+    wc.on('did-navigate', (_ev, url, code) => console.log(`[nav ${id}] commit   ${code} ${safe(url)}`));
+    wc.on('did-fail-load', (_ev, code, desc, url, isMainFrame) => {
+      if (isMainFrame) console.log(`[nav ${id}] FAIL     ${code} ${desc} ${safe(url)}`);
+    });
+  });
+}
+
 // ---------------------------------------------------------------- config ----
 
 const configFile = () => path.join(app.getPath('userData'), 'swivel-config.json');
