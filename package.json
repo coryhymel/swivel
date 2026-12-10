@@ -1,7 +1,7 @@
 {
   "name": "swivel",
   "productName": "Swivel",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Desktop switcher for Gmail, Google Calendar and Google Drive across multiple Google accounts.",
   "main": "main.js",
   "private": true,
