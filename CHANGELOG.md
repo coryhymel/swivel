@@ -6,6 +6,10 @@ All notable changes to Swivel are listed here. The format follows
 
 ## [Unreleased]
 
+### Security
+- Updated Electron from 45.0.0 to 45.7.0, which brings in the latest Chromium
+  security fixes.
+
 ## [0.1.2] - 2026-12-08
 
 ### Fixed
